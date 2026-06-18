@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Number Shop</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  background:#111827;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav h2{
+  margin:0;
+  color:#38bdf8;
+}
+
+nav button{
+  margin-left:10px;
+  padding:8px 12px;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+  padding:20px;
+}
+
+.active{
+  display:block;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:#1e293b;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #334155;
+}
+
+.price{
+  color:#22c55e;
+  font-weight:bold;
+}
+
+/* FORMS */
+input{
+  display:block;
+  width:250px;
+  margin:10px auto;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+}
+
+.btn{
+  background:#38bdf8;
+  color:black;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:#0ea5e9;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>📱 NumberShop</h2>
+  <div>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('login')">Login</button>
+    <button onclick="show('register')">Register</button>
+    <button onclick="show('dashboard')">Panel</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <h1>📞 Xarici Nömrələr</h1>
+
+  <div class="grid">
+    <div class="card">🇺🇸 Amerika <div class="price">6 ₼</div></div>
+    <div class="card">🇷🇺 Rusiya <div class="price">12 ₼</div></div>
+    <div class="card">🇬🇪 Gürcüstan <div class="price">9 ₼</div></div>
+    <div class="card">🇧🇾 Belarus <div class="price">5 ₼</div></div>
+    <div class="card">🇩🇪 Almaniya <div class="price">3.83 ₼</div></div>
+    <div class="card">🇹🇷 Türkiyə <div class="price">12.72 ₼</div></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+  <h2>Giriş</h2>
+  <input id="lu" placeholder="İstifadəçi">
+  <input id="lp" type="password" placeholder="Şifrə">
+  <button class="btn" onclick="login()">Daxil ol</button>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="section">
+  <h2>Qeydiyyat</h2>
+  <input id="ru" placeholder="İstifadəçi">
+  <input id="rp" type="password" placeholder="Şifrə">
+  <button class="btn" onclick="register()">Yadda saxla</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+  <h2>👤 İstifadəçi Paneli</h2>
+  <p id="welcome"></p>
+  <button class="btn" onclick="logout()">Çıxış</button>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* REGISTER */
+function register(){
+  localStorage.setItem("user", document.getElementById("ru").value);
+  localStorage.setItem("pass", document.getElementById("rp").value);
+  alert("Qeydiyyat tamamlandı!");
+  show('login');
+}
+
+/* LOGIN */
+function login(){
+  let u = document.getElementById("lu").value;
+  let p = document.getElementById("lp").value;
+
+  if(u === localStorage.getItem("user") && p === localStorage.getItem("pass")){
+    localStorage.setItem("logged", u);
+    document.getElementById("welcome").innerText = "Salam " + u + " 👋";
+    show('dashboard');
+  } else {
+    alert("Səhv giriş!");
+  }
+}
+
+/* LOGOUT */
+function logout(){
+  localStorage.removeItem("logged");
+  show('home');
+}
+</script>
+
+</body>
+</html>
