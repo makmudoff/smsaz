@@ -1,175 +1,616 @@
+
 <!DOCTYPE html>
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<title>Number Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Plus 2026 | Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-body{
-  margin:0;
-  font-family: Arial;
-  background:#0f172a;
-  color:white;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* NAVBAR */
-nav{
-  background:#111827;
-  padding:15px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #061b17;
+    color: white;
+    overflow-x: hidden;
 }
 
-nav h2{
-  margin:0;
-  color:#38bdf8;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 10% 10%, #146c4b55, transparent 35%),
+    radial-gradient(circle at 90% 80%, #d7a52c22, transparent 35%);
+    z-index: -1;
 }
 
-nav button{
-  margin-left:10px;
-  padding:8px 12px;
-  border:none;
-  cursor:pointer;
-  border-radius:6px;
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    z-index: 10;
+    pointer-events: none;
+    animation: snowfall linear infinite;
 }
 
-/* SECTIONS */
-.section{
-  display:none;
-  padding:20px;
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
 }
 
-.active{
-  display:block;
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff18;
+    background: #061b17dd;
+    position: relative;
+    z-index: 2;
 }
 
-/* CARDS */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:15px;
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: #42e69a;
 }
 
-.card{
-  background:#1e293b;
-  padding:15px;
-  border-radius:12px;
-  border:1px solid #334155;
+.logo i {
+    color: #e5bd58;
+    margin-right: 7px;
 }
 
-.price{
-  color:#22c55e;
-  font-weight:bold;
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+    transition: .3s;
 }
 
-/* FORMS */
-input{
-  display:block;
-  width:250px;
-  margin:10px auto;
-  padding:10px;
-  border-radius:8px;
-  border:none;
+nav a:hover {
+    color: #42e69a;
 }
 
-.btn{
-  background:#38bdf8;
-  color:black;
-  padding:10px 15px;
-  border:none;
-  border-radius:8px;
-  cursor:pointer;
+.hero {
+    text-align: center;
+    padding: 95px 20px 65px;
 }
 
-.btn:hover{
-  background:#0ea5e9;
+.newyear {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #d8b65366;
+    border-radius: 30px;
+    color: #f4d778;
+    font-size: 12px;
+    margin-bottom: 22px;
+    background: #d8b65312;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #42e69a;
+}
+
+.hero p {
+    color: #b7c9c2;
+    max-width: 550px;
+    margin: 20px auto;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 12px;
+    background: #20c879;
+    color: #05251a;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 12px;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    background: #42e69a;
+}
+
+.products {
+    padding: 55px 7% 90px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.section-title p {
+    color: #9fb5aa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, #12372d, #0a261f);
+    border: 1px solid #ffffff1c;
+    border-radius: 22px;
+    padding: 35px 25px;
+    text-align: center;
+    position: relative;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #42e69a88;
+}
+
+.product-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    font-size: 36px;
+    color: #42e69a;
+    background: #42e69a18;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card .description {
+    font-size: 12px;
+    color: #a9bdb4;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 38px;
+    font-weight: 800;
+    color: #f4d778;
+    margin-bottom: 22px;
+}
+
+.price small {
+    font-size: 14px;
+}
+
+.download-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #20c879;
+    color: #06281c;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.download-btn:hover {
+    background: #42e69a;
+    transform: scale(1.03);
+}
+
+.features {
+    padding: 70px 7%;
+    background: #ffffff08;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.feature {
+    text-align: center;
+    padding: 25px 15px;
+    border: 1px solid #ffffff14;
+    border-radius: 16px;
+    background: #ffffff06;
+}
+
+.feature i {
+    font-size: 27px;
+    color: #e6c15c;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    font-size: 12px;
+    color: #a9bdb4;
+    line-height: 1.7;
+}
+
+.notice {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 25px;
+    border: 1px solid #d8b65355;
+    background: #d8b6530d;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.notice i {
+    color: #f4d778;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.notice p {
+    color: #c6d2cc;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #ffffff18;
+    color: #91a69c;
+    font-size: 12px;
+}
+
+footer a {
+    color: #42e69a;
+    text-decoration: none;
+}
+
+/* XƏBƏRDARLIQ PƏNCƏRƏSİ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 390px;
+    background: #10352a;
+    border: 1px solid #d8b65366;
+    border-radius: 22px;
+    padding: 30px 23px;
+    text-align: center;
+    animation: popup .3s ease;
+}
+
+@keyframes popup {
+    from { transform: scale(.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.modal-box h2 {
+    color: #f4d778;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.modal-box p {
+    color: #c5d6ce;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.telegram-btn {
+    display: block;
+    background: #229ed9;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.close-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ffffff33;
+    border-radius: 12px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 9px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 75px;
+    }
+
+    .products {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .section-title h2 {
+        font-size: 26px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <h2>📱 NumberShop</h2>
-  <div>
-    <button onclick="show('home')">Home</button>
-    <button onclick="show('login')">Login</button>
-    <button onclick="show('register')">Register</button>
-    <button onclick="show('dashboard')">Panel</button>
-  </div>
-</nav>
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-snowflake"></i> WA PLUS 2026
+    </div>
 
-<!-- HOME -->
-<div id="home" class="section active">
-  <h1>📞 Xarici Nömrələr</h1>
+    <nav>
+        <a href="#home"><i class="fa-solid fa-house"></i> Ana səhifə</a>
+        <a href="#products"><i class="fa-solid fa-mobile-screen"></i> Məhsullar</a>
+        <a href="#features"><i class="fa-solid fa-star"></i> Üstünlüklər</a>
+    </nav>
+</header>
 
-  <div class="grid">
-    <div class="card">🇺🇸 Amerika <div class="price">6 ₼</div></div>
-    <div class="card">🇷🇺 Rusiya <div class="price">12 ₼</div></div>
-    <div class="card">🇬🇪 Gürcüstan <div class="price">9 ₼</div></div>
-    <div class="card">🇧🇾 Belarus <div class="price">5 ₼</div></div>
-    <div class="card">🇩🇪 Almaniya <div class="price">3.83 ₼</div></div>
-    <div class="card">🇹🇷 Türkiyə <div class="price">12.72 ₼</div></div>
-  </div>
+<section class="hero" id="home">
+    <div class="newyear">
+        <i class="fa-solid fa-gift"></i> YENİ İL XÜSUSİ TƏKLİFİ 2026
+    </div>
+
+    <h1>WhatsApp Plus <span>2026</span></h1>
+
+    <p>
+        WhatsApp Plus haqqında məlumat və sifariş üçün
+        platformamıza xoş gəlmisiniz. Öz cihazınıza uyğun
+        məhsulu seçin və Telegram vasitəsilə bizimlə əlaqə saxlayın.
+    </p>
+
+    <a href="#products" class="hero-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Məhsullara bax
+    </a>
+</section>
+
+<section class="products" id="products">
+
+    <div class="section-title">
+        <h2><i class="fa-solid fa-gift" style="color:#e6c15c"></i> Məhsullarımız</h2>
+        <p>Öz cihazınıza uyğun paketi seçin</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="product-icon">
+                <i class="fa-brands fa-apple"></i>
+            </div>
+
+            <h3>WhatsApp Plus 2026</h3>
+            <p class="description">
+                iPhone cihazları üçün
+            </p>
+
+            <div class="price">20 <small>AZN</small></div>
+
+            <button class="download-btn" onclick="showModal('iPhone')">
+                <i class="fa-solid fa-download"></i> Yüklə
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="product-icon">
+                <i class="fa-brands fa-android"></i>
+            </div>
+
+            <h3>WhatsApp Plus 2026</h3>
+            <p class="description">
+                Android cihazları üçün
+            </p>
+
+            <div class="price">10 <small>AZN</small></div>
+
+            <button class="download-btn" onclick="showModal('Android')">
+                <i class="fa-solid fa-download"></i> Yüklə
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="features" id="features">
+
+    <div class="section-title">
+        <h2><i class="fa-solid fa-snowflake" style="color:#e6c15c"></i> Məlumat</h2>
+        <p>Sifariş prosesi haqqında</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h3>İki platforma</h3>
+            <p>iPhone və Android üçün ayrı seçimlər.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-tags"></i>
+            <h3>Qiymətlər</h3>
+            <p>Hər platforma üçün ayrıca qiymət.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-brands fa-telegram"></i>
+            <h3>Telegram əlaqəsi</h3>
+            <p>Məlumat və sifariş üçün Telegram-a keçid.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Dəstək</h3>
+            <p>Suallarınız üçün bizimlə əlaqə saxlayın.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="notice">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h3 style="margin-bottom:10px;color:#f4d778;">Təhlükəsizlik xəbərdarlığı</h3>
+    <p>
+        WhatsApp Plus rəsmi WhatsApp tətbiqi deyil.
+        Üçüncü tərəf tətbiqləri hesab və şəxsi məlumatların
+        təhlükəsizliyi ilə bağlı risklər yarada bilər.
+        Yalnız etibarlı və rəsmi tətbiqlərdən istifadə etməyiniz tövsiyə olunur.
+    </p>
 </div>
 
-<!-- LOGIN -->
-<div id="login" class="section">
-  <h2>Giriş</h2>
-  <input id="lu" placeholder="İstifadəçi">
-  <input id="lp" type="password" placeholder="Şifrə">
-  <button class="btn" onclick="login()">Daxil ol</button>
-</div>
+<footer>
+    <p>
+        <i class="fa-solid fa-snowflake" style="color:#e6c15c"></i>
+        © 2026 WA PLUS. Bütün hüquqlar qorunur.
+    </p>
+    <p style="margin-top:10px;">
+        <i class="fa-brands fa-telegram"></i>
+        <a href="https://t.me/magocik" target="_blank" rel="noopener noreferrer">
+            Telegram
+        </a>
+    </p>
+</footer>
 
-<!-- REGISTER -->
-<div id="register" class="section">
-  <h2>Qeydiyyat</h2>
-  <input id="ru" placeholder="İstifadəçi">
-  <input id="rp" type="password" placeholder="Şifrə">
-  <button class="btn" onclick="register()">Yadda saxla</button>
-</div>
+<!-- XƏBƏRDARLIQ MODALI -->
 
-<!-- DASHBOARD -->
-<div id="dashboard" class="section">
-  <h2>👤 İstifadəçi Paneli</h2>
-  <p id="welcome"></p>
-  <button class="btn" onclick="logout()">Çıxış</button>
+<div class="modal" id="warningModal">
+    <div class="modal-box">
+
+        <div class="modal-icon">🎄</div>
+
+        <h2>Diqqət!</h2>
+
+        <p id="modalText">
+            WhatsApp Plus istifadə etmək istəyənlər üçün
+            Telegram üzərindən məlumat əldə edə bilərsiniz.
+        </p>
+
+        <a href="https://t.me/magocik"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="telegram-btn">
+            <i class="fa-brands fa-telegram"></i>
+            Telegram-a keç
+        </a>
+
+        <button class="close-btn" onclick="closeModal()">
+            <i class="fa-solid fa-xmark"></i> Bağla
+        </button>
+
+    </div>
 </div>
 
 <script>
-function show(id){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+
+// XƏBƏRDARLIQ PƏNCƏRƏSİ
+
+function showModal(device) {
+    document.getElementById("modalText").innerText =
+        "Siz " + device + " üçün WhatsApp Plus 2026 seçdiniz. İstifadə və sifariş haqqında məlumat almaq üçün Telegram kanalımıza keçid edin. Qeyd: tətbiq rəsmi WhatsApp məhsulu deyil.";
+
+    document.getElementById("warningModal").classList.add("active");
 }
 
-/* REGISTER */
-function register(){
-  localStorage.setItem("user", document.getElementById("ru").value);
-  localStorage.setItem("pass", document.getElementById("rp").value);
-  alert("Qeydiyyat tamamlandı!");
-  show('login');
+function closeModal() {
+    document.getElementById("warningModal").classList.remove("active");
 }
 
-/* LOGIN */
-function login(){
-  let u = document.getElementById("lu").value;
-  let p = document.getElementById("lp").value;
+// PƏNCƏRƏNİN KƏNARINA BASDIQDA BAĞLANSIN
 
-  if(u === localStorage.getItem("user") && p === localStorage.getItem("pass")){
-    localStorage.setItem("logged", u);
-    document.getElementById("welcome").innerText = "Salam " + u + " 👋";
-    show('dashboard');
-  } else {
-    alert("Səhv giriş!");
-  }
+document.getElementById("warningModal").addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+// YENİ İL QAR EFFEKTİ
+
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.opacity = Math.random() * 0.7 + 0.3;
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
 }
 
-/* LOGOUT */
-function logout(){
-  localStorage.removeItem("logged");
-  show('home');
-}
+setInterval(createSnow, 250);
+
 </script>
 
 </body>
